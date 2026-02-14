@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+.yes { background-color: #ff4e50; color: white; }
+.no { background-color: #333; color: white; position: absolute; }
+
+.timeline-box {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px;
+    max-width: 500px;
+}
+
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    color: #ff4e50;
+    font-weight: bold;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn btn" onclick="toggleMusic()">🎵 Music</button>
+
+<button onclick="askCode()" 
+style="position:fixed;bottom:20px;left:20px;
+background:white;color:#ff4e50;border-radius:20px;padding:8px 15px;">
+🔒
+</button>
+
+<section>
+    <h1>Hey ❤️</h1>
+    <p>There’s something I’ve been meaning to ask...</p>
+    <a href="#story"><button class="yes">Read Something Special 💌</button></a>
+</section>
+
+<section id="story">
+    <h1>Our Story ✨</h1>
+    <div class="timeline-box">
+        <h4>The Beginning</h4>
+        <p>Some meetings don’t feel random.</p>
+    </div>
+    <div class="timeline-box">
+        <h4>The Smile</h4>
+        <p>Some smiles stay longer than expected.</p>
+    </div>
+    <a href="#proposal"><button class="yes">Continue ➜</button></a>
+</section>
+
+<section id="proposal">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <div style="margin-top:40px;">
+        <button class="yes" id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+        <button class="no" id="noBtn" onmouseover="moveButton()">No 💔</button>
+    </div>
+    <p id="counterText" style="margin-top:20px;"></p>
+</section>
+
+<script>
+
+let noCount = 0;
+
+// Encoded name to avoid visible plain text in source
+const encodedName = "RGlrc2hhIEpp"; // Base64 for "Diksha Ji"
+const secretKey = btoa("02032026");
+
+function moveButton() {
+    let button = document.getElementById("noBtn");
+    let yesButton = document.getElementById("yesBtn");
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 100);
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+
+    noCount++;
+    document.getElementById("counterText").innerText =
+        "Attempts to say No: " + noCount;
+
+    yesButton.style.transform = "scale(" + (1 + noCount * 0.1) + ")";
+}
+
+function yesClicked() {
+    confetti({ particleCount: 200, spread: 100 });
+    document.body.innerHTML =
+        "<div style='display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;background:linear-gradient(135deg,#ff758c,#ff7eb3);'>" +
+        "<h1 style='font-size:70px;'>Best Decision Ever ❤️</h1>" +
+        "</div>";
+}
+
+function toggleMusic() {
+    let music = document.getElementById("bgMusic");
+    music.paused ? music.play() : music.pause();
+}
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+function askCode() {
+    let code = prompt("Enter the secret code:");
+    if (btoa(code) === secretKey) {
+        loadSecret();
+    } else {
+        alert("Access denied 🙂");
+    }
+}
+
+function loadSecret() {
+    let name = atob(encodedName);
+
+    let secretSection = document.createElement("section");
+    secretSection.style.minHeight = "100vh";
+    secretSection.style.display = "flex";
+    secretSection.style.flexDirection = "column";
+    secretSection.style.justifyContent = "center";
+    secretSection.style.alignItems = "center";
+    secretSection.style.textAlign = "center";
+    secretSection.style.background = "linear-gradient(135deg,#1d2b64,#f8cdda)";
+    secretSection.style.padding = "20px";
+
+    secretSection.innerHTML =
+        "<h1 style='font-size:60px;'>Welcome, " + name + " ❤️</h1>" +
+        "<p style='font-size:20px;margin-top:20px;'>This space was made only for you.</p>" +
+        "<div style='margin-top:30px;'>" +
+        "<img src='me.jpeg' style='width:250px;border-radius:20px;margin:10px;'>" +
+        "<img src='d.jpeg' style='width:250px;border-radius:20px;margin:10px;'>" +
+        "</div>" +
+        "<p style='margin-top:30px;font-size:18px;'>Hello Diksha ji, how are you? Umm... I wanted to ask...um will you be My valentine?.............*Hint there is one correct answer......................*Hint number 2: the answer is yes</p>";
+
+    document.body.innerHTML = "";
+    document.body.appendChild(secretSection);
+}
+
+</script>
+
+</body>
+</html>
